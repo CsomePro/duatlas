@@ -1,0 +1,19 @@
+[Unit]
+Description=DuAtlas read-only disk usage over Tailscale
+Wants=tailscaled.service
+After=tailscaled.service
+PartOf=tailscaled.service
+
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/usr/local/bin/duatlas -tailnet /usr
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
